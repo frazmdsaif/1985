@@ -278,8 +278,8 @@ export default function Home() {
                   title="Address"
                   content={
                     <>
-                      123 Savile Row District<br />
-                      Mayfair, London, UK
+                      Shaheen Bagh, Jasola Village<br />
+                      New Delhi, 110025, India
                     </>
                   }
                 />
