@@ -286,12 +286,12 @@ export default function Home() {
                 <ContactInfo 
                   icon={<Phone className="w-6 h-6 text-primary" />}
                   title="Phone"
-                  content="+44 (0) 20 1234 5678"
+                  content="+91 9431286478"
                 />
                 <ContactInfo 
                   icon={<Mail className="w-6 h-6 text-primary" />}
                   title="Email"
-                  content="appointments@rahmantailor.com"
+                  content="rahmansons33@gmail.com"
                 />
                 <ContactInfo 
                   icon={<Clock className="w-6 h-6 text-primary" />}
