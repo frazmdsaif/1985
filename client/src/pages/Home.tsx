@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ContactForm } from "@/components/ContactForm";
 import { Button } from "@/components/ui/button";
-import { Scissors, Ruler, Shirt, Star, MapPin, Phone, Mail, Clock, ArrowRight } from "lucide-react";
+import { Scissors, Ruler, Shirt, Star, MapPin, Phone, Mail, Clock, ArrowRight, HomeIcon } from "lucide-react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Link } from "wouter";
 
@@ -166,7 +166,7 @@ export default function Home() {
             subtitle="Services"
           />
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             <ServiceCard 
               icon={<Ruler className="w-10 h-10" />}
               title="Bespoke Suits"
@@ -190,6 +190,12 @@ export default function Home() {
               title="Custom Shirts"
               description="Hand-cut shirts featuring premium cottons, personalized collars, and monogramming."
               delay={0.4}
+            />
+            <ServiceCard 
+              icon={<HomeIcon className="w-10 h-10" />}
+              title="Home Visit Service"
+              description="Experience the luxury of bespoke tailoring in the comfort of your home or office."
+              delay={0.5}
             />
           </div>
         </div>
