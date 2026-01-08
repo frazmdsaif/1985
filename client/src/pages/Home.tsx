@@ -330,6 +330,19 @@ export default function Home() {
           </div>
         </div>
       </footer>
+
+      {/* Floating Call Button */}
+      <a 
+        href="tel:+919431286478"
+        className="fixed bottom-6 right-6 z-[100] bg-primary text-primary-foreground p-4 rounded-full shadow-lg hover:scale-110 transition-transform active:scale-95 flex items-center justify-center group"
+        aria-label="Call Us"
+        data-testid="link-call-floating"
+      >
+        <Phone className="w-6 h-6" />
+        <span className="max-w-0 overflow-hidden group-hover:max-w-xs group-hover:ml-2 transition-all duration-300 ease-in-out whitespace-nowrap font-medium tracking-wide uppercase text-sm">
+          Call Now
+        </span>
+      </a>
     </div>
   );
 }
