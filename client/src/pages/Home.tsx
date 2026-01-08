@@ -206,7 +206,7 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-[300px]">
             {/* Gallery Image 1 - Suit Texture */}
             <GalleryItem 
-              src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=800&auto=format&fit=crop" 
+              src="https://images.unsplash.com/photo-1594932224828-b4b059b6f6ee?w=800&auto=format&fit=crop" 
               alt="Bespoke Suit Detail"
               className="lg:col-span-1"
             />
@@ -218,7 +218,7 @@ export default function Home() {
             />
             {/* Gallery Image 3 - Men Sherwani */}
             <GalleryItem 
-              src="https://images.unsplash.com/photo-1599012307513-753a4799042a?w=800&auto=format&fit=crop" 
+              src="https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=800&auto=format&fit=crop" 
               alt="Men Sherwani"
               className="lg:col-span-2"
             />
