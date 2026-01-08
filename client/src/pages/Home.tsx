@@ -1,4 +1,3 @@
-import sherwaniImg from "@assets/stock_images/indian_wedding_suit__8d77b2a3.jpg";
 import { useState, useEffect } from "react";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ContactForm } from "@/components/ContactForm";
@@ -182,8 +181,8 @@ export default function Home() {
             />
             <ServiceCard 
               icon={<Star className="w-10 h-10" />}
-              title="Sherwani"
-              description="Exquisitely handcrafted Sherwanis for weddings and special occasions, blending royal heritage with modern finesse."
+              title="Wedding Attire"
+              description="Exceptional grooming for your special day. Tuxedos, morning suits, and groomsmen coordination."
               delay={0.3}
             />
             <ServiceCard 
@@ -211,10 +210,10 @@ export default function Home() {
               alt="Bespoke Suit Detail"
               className="lg:col-span-1"
             />
-            {/* Gallery Image 2 - Sherwani */}
+            {/* Gallery Image 2 - Man in Suit */}
             <GalleryItem 
-              src={sherwaniImg} 
-              alt="Bespoke Sherwani"
+              src="https://images.unsplash.com/photo-1593032465175-481ac7f401a0?w=800&auto=format&fit=crop" 
+              alt="Wedding Suit"
               className="lg:col-span-2"
             />
             {/* Gallery Image 3 - Fabric Rolls */}
