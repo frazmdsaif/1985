@@ -216,10 +216,10 @@ export default function Home() {
               alt="Wedding Suit"
               className="lg:col-span-2"
             />
-            {/* Gallery Image 3 - Fabric Rolls */}
+            {/* Gallery Image 3 - Sherwani */}
             <GalleryItem 
-              src="https://images.unsplash.com/photo-1621272027203-0d3c004735c0?w=800&auto=format&fit=crop" 
-              alt="Premium Fabrics"
+              src="https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?w=800&auto=format&fit=crop" 
+              alt="Men Sherwani"
               className="lg:col-span-2"
             />
             {/* Gallery Image 4 - Ties/Accessories */}
