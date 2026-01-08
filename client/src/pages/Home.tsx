@@ -216,9 +216,9 @@ export default function Home() {
               alt="Wedding Suit"
               className="lg:col-span-2"
             />
-            {/* Gallery Image 3 - Sherwani */}
+            {/* Gallery Image 3 - Men Sherwani */}
             <GalleryItem 
-              src="https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?w=800&auto=format&fit=crop" 
+              src="https://images.unsplash.com/photo-1599012307513-753a4799042a?w=800&auto=format&fit=crop" 
               alt="Men Sherwani"
               className="lg:col-span-2"
             />
