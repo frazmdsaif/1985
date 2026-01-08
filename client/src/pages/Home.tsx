@@ -2,7 +2,8 @@ import { useState, useEffect } from "react";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ContactForm } from "@/components/ContactForm";
 import { Button } from "@/components/ui/button";
-import { Scissors, Ruler, Shirt, Star, MapPin, Phone, Mail, Clock, ArrowRight, HomeIcon } from "lucide-react";
+import { Scissors, Ruler, Shirt, Star, MapPin, Phone, Mail, Clock, ArrowRight, HomeIcon, MessageCircle } from "lucide-react";
+import { SiWhatsapp } from "react-icons/si";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Link } from "wouter";
 
@@ -337,18 +338,36 @@ export default function Home() {
         </div>
       </footer>
 
-      {/* Floating Call Button */}
-      <a 
-        href="tel:+919431286478"
-        className="fixed bottom-6 right-6 z-[100] bg-primary text-primary-foreground p-4 rounded-full shadow-lg hover:scale-110 transition-transform active:scale-95 flex items-center justify-center group"
-        aria-label="Call Us"
-        data-testid="link-call-floating"
-      >
-        <Phone className="w-6 h-6" />
-        <span className="max-w-0 overflow-hidden group-hover:max-w-xs group-hover:ml-2 transition-all duration-300 ease-in-out whitespace-nowrap font-medium tracking-wide uppercase text-sm">
-          Call Now
-        </span>
-      </a>
+      {/* Floating Buttons Container */}
+      <div className="fixed bottom-6 right-6 z-[100] flex flex-col gap-4">
+        {/* WhatsApp Button */}
+        <a 
+          href="https://wa.me/919431286478"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="bg-[#25D366] text-white p-4 rounded-full shadow-lg hover:scale-110 transition-transform active:scale-95 flex items-center justify-center group"
+          aria-label="Chat on WhatsApp"
+          data-testid="link-whatsapp-floating"
+        >
+          <SiWhatsapp className="w-6 h-6" />
+          <span className="max-w-0 overflow-hidden group-hover:max-w-xs group-hover:ml-2 transition-all duration-300 ease-in-out whitespace-nowrap font-medium tracking-wide uppercase text-sm">
+            WhatsApp
+          </span>
+        </a>
+
+        {/* Floating Call Button */}
+        <a 
+          href="tel:+919431286478"
+          className="bg-primary text-primary-foreground p-4 rounded-full shadow-lg hover:scale-110 transition-transform active:scale-95 flex items-center justify-center group"
+          aria-label="Call Us"
+          data-testid="link-call-floating"
+        >
+          <Phone className="w-6 h-6" />
+          <span className="max-w-0 overflow-hidden group-hover:max-w-xs group-hover:ml-2 transition-all duration-300 ease-in-out whitespace-nowrap font-medium tracking-wide uppercase text-sm">
+            Call Now
+          </span>
+        </a>
+      </div>
     </div>
   );
 }
