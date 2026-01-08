@@ -206,7 +206,7 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-[300px]">
             {/* Gallery Image 1 - Suit Texture */}
             <GalleryItem 
-              src="https://images.unsplash.com/photo-1594932224828-b4b059b6f6ee?w=800&auto=format&fit=crop" 
+              src="https://iili.io/feAD2cv.png" 
               alt="Bespoke Suit Detail"
               className="lg:col-span-1"
             />
@@ -218,7 +218,7 @@ export default function Home() {
             />
             {/* Gallery Image 3 - Men Sherwani */}
             <GalleryItem 
-              src="https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=800&auto=format&fit=crop" 
+              src="https://iili.io/feR9o3g.png" 
               alt="Men Sherwani"
               className="lg:col-span-2"
             />
@@ -330,6 +330,19 @@ export default function Home() {
           </div>
         </div>
       </footer>
+
+      {/* Floating Call Button */}
+      <a 
+        href="tel:+919431286478"
+        className="fixed bottom-6 right-6 z-[100] bg-primary text-primary-foreground p-4 rounded-full shadow-lg hover:scale-110 transition-transform active:scale-95 flex items-center justify-center group"
+        aria-label="Call Us"
+        data-testid="link-call-floating"
+      >
+        <Phone className="w-6 h-6" />
+        <span className="max-w-0 overflow-hidden group-hover:max-w-xs group-hover:ml-2 transition-all duration-300 ease-in-out whitespace-nowrap font-medium tracking-wide uppercase text-sm">
+          Call Now
+        </span>
+      </a>
     </div>
   );
 }
