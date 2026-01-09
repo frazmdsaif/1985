@@ -7,6 +7,10 @@ import { SiWhatsapp } from "react-icons/si";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Link } from "wouter";
 
+// Assets
+import masterTailorImg from "@assets/stock_images/master_tailor_workin_45858eef.jpg";
+import fabricTextureImg from "@assets/stock_images/dark_luxury_fabric_t_18568d3d.jpg";
+
 export default function Home() {
   const { scrollY } = useScroll();
   const heroOpacity = useTransform(scrollY, [0, 500], [1, 0]);
@@ -115,7 +119,7 @@ export default function Home() {
             <div className="absolute top-0 left-0 w-full h-full border border-primary/20 translate-x-4 translate-y-4 z-0" />
             {/* Elegant tailor shop interior or fabric details */}
             <img 
-              src="https://pixabay.com/get/g0a7eb9bc450a39def9414c0371fc59c229b0dc2d31a18e42ecae3423c057cb672543034374162e57a70a6b83875645f900817d5a147a162bddf038bae0340bbb_1280.jpg"
+              src={masterTailorImg}
               alt="Master Tailor" 
               className="relative z-10 w-full aspect-[4/5] object-cover grayscale contrast-125"
             />
@@ -244,7 +248,7 @@ export default function Home() {
         {/* Dark fabric texture background */}
         <div className="absolute inset-0 z-0 bg-primary/10">
           <img 
-            src="https://pixabay.com/get/gfd22658ca158abd19d1ea69dffa1ae1d3d2fc3e225b8f36e514b604541209d66f9efbfe920b2b48b8875f5fbe4aafa534579e36622fe9a73ed3b749b7b8e3afb_1280.jpg" 
+            src={fabricTextureImg} 
             alt="Fabric Texture" 
             className="w-full h-full object-cover opacity-20 mix-blend-overlay"
           />
