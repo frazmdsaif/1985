@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { insertInquirySchema, inquiries } from './schema';
+import { insertInquirySchema, inquiries, insertTryAtHomeRequestSchema, type TryAtHomeRequest } from './schema';
 
 export const errorSchemas = {
   validation: z.object({
@@ -19,6 +19,17 @@ export const api = {
       input: insertInquirySchema,
       responses: {
         201: z.custom<typeof inquiries.$inferSelect>(),
+        400: errorSchemas.validation,
+      },
+    },
+  },
+  tryAtHome: {
+    create: {
+      method: 'POST' as const,
+      path: '/api/try-at-home',
+      input: insertTryAtHomeRequestSchema,
+      responses: {
+        201: z.custom<TryAtHomeRequest>(),
         400: errorSchemas.validation,
       },
     },

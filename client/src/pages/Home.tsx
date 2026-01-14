@@ -2,19 +2,97 @@ import { useState, useEffect } from "react";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ContactForm } from "@/components/ContactForm";
 import { Button } from "@/components/ui/button";
-import { Scissors, Ruler, Shirt, Star, MapPin, Phone, Mail, Clock, ArrowRight, HomeIcon, MessageCircle } from "lucide-react";
+import { Scissors, Ruler, Shirt, Star, MapPin, Phone, Mail, Clock, ArrowRight, HomeIcon, MessageCircle, Check, ShoppingBag } from "lucide-react";
 import { SiWhatsapp } from "react-icons/si";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
 import { Link } from "wouter";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { insertTryAtHomeRequestSchema, type InsertTryAtHomeRequest } from "@shared/schema";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { useToast } from "@/hooks/use-toast";
+import { apiRequest } from "@/lib/queryClient";
+import { useMutation } from "@tanstack/react-query";
 
 // Assets
 import masterTailorImg from "@assets/stock_images/master_tailor_workin_45858eef.jpg";
 import fabricTextureImg from "@assets/stock_images/dark_luxury_fabric_t_18568d3d.jpg";
 
+const FABRICS = [
+  { id: "wool-navy", name: "Premium Navy Wool", description: "Super 120s Italian Wool", image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=400&h=400&fit=crop" },
+  { id: "charcoal-grey", name: "Charcoal Grey Herringbone", description: "Classic British Tweed", image: "https://images.unsplash.com/photo-1593032465175-481ac7f401a0?w=400&h=400&fit=crop" },
+  { id: "linen-beige", name: "Summer Beige Linen", description: "Pure Irish Linen", image: "https://images.unsplash.com/photo-1520006403909-838d6b92c22e?w=400&h=400&fit=crop" },
+  { id: "silk-black", name: "Midnight Black Silk", description: "Luxury Silk Blend", image: "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=400&h=400&fit=crop" },
+  { id: "velvet-burgundy", name: "Royal Burgundy Velvet", description: "Plush Evening Velvet", image: "https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=400&h=400&fit=crop" },
+  { id: "cotton-white", name: "Crisp White Cotton", description: "Giza Egyptian Cotton", image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=400&fit=crop" },
+];
+
 export default function Home() {
   const { scrollY } = useScroll();
+  const [selectedFabrics, setSelectedFabrics] = useState<string[]>([]);
+  const { toast } = useToast();
   const heroOpacity = useTransform(scrollY, [0, 500], [1, 0]);
   const heroY = useTransform(scrollY, [0, 500], [0, 150]);
+
+  const toggleFabric = (id: string) => {
+    if (selectedFabrics.includes(id)) {
+      setSelectedFabrics(selectedFabrics.filter(f => f !== id));
+    } else if (selectedFabrics.length < 3) {
+      setSelectedFabrics([...selectedFabrics, id]);
+    } else {
+      toast({
+        title: "Selection Limit",
+        description: "You can select up to 3 fabrics for home delivery.",
+        variant: "destructive"
+      });
+    }
+  };
+
+  const form = useForm<InsertTryAtHomeRequest>({
+    resolver: zodResolver(insertTryAtHomeRequestSchema),
+    defaultValues: {
+      name: "",
+      phone: "",
+      address: "",
+      fabrics: []
+    }
+  });
+
+  const mutation = useMutation({
+    mutationFn: async (data: InsertTryAtHomeRequest) => {
+      const res = await apiRequest("POST", "/api/try-at-home", data);
+      return res.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: "Request Sent!",
+        description: "Our tailor will visit you shortly with the selected fabrics.",
+      });
+      form.reset();
+      setSelectedFabrics([]);
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Something went wrong. Please try again later.",
+        variant: "destructive"
+      });
+    }
+  });
+
+  const onSubmit = (data: InsertTryAtHomeRequest) => {
+    if (selectedFabrics.length === 0) {
+      toast({
+        title: "No Fabrics Selected",
+        description: "Please select at least one fabric to request a home visit.",
+        variant: "destructive"
+      });
+      return;
+    }
+    mutation.mutate({ ...data, fabrics: selectedFabrics });
+  };
 
   // Smooth scroll handler
   const scrollToSection = (id: string) => {
@@ -35,6 +113,7 @@ export default function Home() {
           <div className="hidden md:flex gap-8 items-center text-sm uppercase tracking-widest font-medium text-muted-foreground">
             <button onClick={() => scrollToSection('about')} className="hover:text-primary transition-colors">About</button>
             <button onClick={() => scrollToSection('services')} className="hover:text-primary transition-colors">Services</button>
+            <button onClick={() => scrollToSection('try-at-home')} className="hover:text-primary transition-colors">Try at Home</button>
             <button onClick={() => scrollToSection('gallery')} className="hover:text-primary transition-colors">Gallery</button>
             <Button 
               onClick={() => scrollToSection('contact')}
@@ -240,6 +319,115 @@ export default function Home() {
               className="lg:col-span-1"
             />
           </div>
+        </div>
+      </section>
+
+      {/* Try at Home Selection Section */}
+      <section id="try-at-home" className="py-24 px-6 bg-card relative">
+        <div className="max-w-7xl mx-auto">
+          <SectionHeading 
+            title="Try at Your Doorstep" 
+            subtitle="Premium Fabric Selection"
+          />
+          
+          <div className="mb-12 flex flex-col items-center">
+            <p className="text-muted-foreground text-center max-w-2xl mb-8 leading-relaxed">
+              Select up to 3 luxury fabrics from our collection. Our master tailor will bring them to your home 
+              for a personal consultation and measurement session.
+            </p>
+            
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
+              {FABRICS.map((fabric) => (
+                <div 
+                  key={fabric.id}
+                  onClick={() => toggleFabric(fabric.id)}
+                  className={`relative cursor-pointer group rounded-sm overflow-hidden border-2 transition-all duration-300 ${
+                    selectedFabrics.includes(fabric.id) ? "border-primary" : "border-white/5 hover:border-primary/40"
+                  }`}
+                >
+                  <div className="aspect-square relative">
+                    <img src={fabric.image} alt={fabric.name} className="w-full h-full object-cover grayscale-[50%] group-hover:grayscale-0 transition-all duration-500" />
+                    <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-all" />
+                    
+                    {selectedFabrics.includes(fabric.id) && (
+                      <div className="absolute top-4 right-4 bg-primary text-primary-foreground p-1 rounded-full shadow-lg">
+                        <Check className="w-4 h-4" />
+                      </div>
+                    )}
+                  </div>
+                  <div className="p-4 bg-background">
+                    <h4 className="text-white font-display text-lg mb-1">{fabric.name}</h4>
+                    <p className="text-xs text-muted-foreground uppercase tracking-widest">{fabric.description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <AnimatePresence>
+            {selectedFabrics.length > 0 && (
+              <motion.div 
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: "auto" }}
+                exit={{ opacity: 0, height: 0 }}
+                className="overflow-hidden"
+              >
+                <div className="bg-white/5 border border-primary/20 p-8 rounded-sm max-w-2xl mx-auto">
+                  <h3 className="text-2xl font-display text-white mb-6 text-center">Home Visit Details</h3>
+                  <Form {...form}>
+                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                      <FormField
+                        control={form.control}
+                        name="name"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-xs uppercase tracking-widest">Full Name</FormLabel>
+                            <FormControl>
+                              <Input placeholder="Your name" className="bg-background border-white/10" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="phone"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-xs uppercase tracking-widest">Phone Number</FormLabel>
+                            <FormControl>
+                              <Input placeholder="Your phone" className="bg-background border-white/10" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="address"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-xs uppercase tracking-widest">Delivery Address</FormLabel>
+                            <FormControl>
+                              <Textarea placeholder="Where should we visit?" className="bg-background border-white/10 resize-none" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <Button 
+                        type="submit" 
+                        className="w-full bg-primary hover:bg-primary/90 text-primary-foreground py-6 uppercase tracking-[0.2em] font-bold"
+                        disabled={mutation.isPending}
+                      >
+                        {mutation.isPending ? "Requesting..." : `Request Visit with ${selectedFabrics.length} Selection${selectedFabrics.length > 1 ? 's' : ''}`}
+                      </Button>
+                    </form>
+                  </Form>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </section>
 
