@@ -24,5 +24,21 @@ export async function registerRoutes(
     }
   });
 
+  app.post(api.tryAtHome.create.path, async (req, res) => {
+    try {
+      const input = api.tryAtHome.create.input.parse(req.body);
+      const request = await storage.createTryAtHomeRequest(input);
+      res.status(201).json(request);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({
+          message: err.errors[0].message,
+          field: err.errors[0].path.join('.'),
+        });
+      }
+      throw err;
+    }
+  });
+
   return httpServer;
 }
